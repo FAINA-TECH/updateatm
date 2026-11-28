@@ -99,6 +99,30 @@ def ensure_temp_dir():
         pass  # already exists
     return temp_dir
 
+def clear_temp_dir():
+    """
+    Removes anything left in /flash/temp - nothing should legitimately
+    persist there between OTA runs, it's scratch space only. A prior
+    version of download_and_replace_files() aborted a partial batch without
+    cleaning up the files it HAD already downloaded, so a device that hit a
+    failing download even once could carry that leaked batch in temp
+    forever, slowly eating into the same flash everything else (including
+    meter_storage.py's target JSON files) needs to write to. Called before
+    every new batch attempt so stale litter from a past failed attempt
+    can't block (or get confused with) this one, and so a device already
+    low on space from this leak has a chance to recover instead of failing
+    every future OTA attempt for lack of room.
+    """
+    temp_dir = "/flash/temp/"
+    try:
+        for fname in uos.listdir(temp_dir):
+            try:
+                uos.remove(temp_dir + fname)
+            except OSError as e:
+                log("⚠️ Could not clear stale temp file {}: {}".format(fname, e))
+    except OSError:
+        pass  # directory doesn't exist yet - nothing to clear
+
 def get_local_version():
     try:
         with open(VERSION_FILE, "r") as f:
@@ -251,6 +275,10 @@ def download_and_replace_files(file_list):
     so a failed batch is always safe to retry wholesale on the next check.
     Returns True only when every file was downloaded and committed.
     """
+    # Reclaim anything a past aborted batch left behind before starting this
+    # one - see clear_temp_dir()'s docstring for why this matters.
+    clear_temp_dir()
+
     total = len(file_list)
     staged = {}   # fname -> temp path, only populated once download succeeds
 
@@ -259,6 +287,9 @@ def download_and_replace_files(file_list):
         tmp_path = _download_to_temp(fname)
         if tmp_path is None:
             log("⚠️ Update aborted: {} failed to download. No files were changed.".format(fname))
+            # Don't leave this attempt's own already-downloaded files behind
+            # either - that was the actual leak (see clear_temp_dir()).
+            clear_temp_dir()
             return False
         staged[fname] = tmp_path
         gc.collect()
