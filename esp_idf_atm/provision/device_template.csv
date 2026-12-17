@@ -10,5 +10,5 @@ upload_s,data,u32,3600
 min_flow10,data,u32,10
 wd_grace_s,data,u32,300
 max_resume,data,u32,1000
-update_url,data,string,https://raw.githubusercontent.com/FAINA-TECH/updateatm/main
+update_url,data,string,https://raw.githubusercontent.com/FAINA-TECH/nanotm/main
 cfg_ver,data,string,idf-1

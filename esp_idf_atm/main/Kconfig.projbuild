@@ -18,7 +18,7 @@ menu "ATM Firmware"
             default "safaricomiot"
         config ATM_DEFAULT_UPDATE_URL
             string "OTA base URL"
-            default "https://raw.githubusercontent.com/FAINA-TECH/updateatm/main"
+            default "https://raw.githubusercontent.com/FAINA-TECH/nanotm/main"
     endmenu
 
     config ATM_OTA_VERSION_FILE
