@@ -1,0 +1,8 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+provision/*.bin
+provision/device_*.csv
+!provision/device_template.csv

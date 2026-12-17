@@ -1,0 +1,14 @@
+key,type,encoding,value
+cfg,namespace,,
+dev_id,data,string,FQX_SM_100023
+slaves,data,hex2bin,35
+mqtt_host,data,string,152.42.139.67
+mqtt_port,data,u32,18100
+apn,data,string,safaricomiot
+wifi_en,data,u32,0
+upload_s,data,u32,3600
+min_flow10,data,u32,10
+wd_grace_s,data,u32,300
+max_resume,data,u32,1000
+update_url,data,string,https://raw.githubusercontent.com/FAINA-TECH/updateatm/main
+cfg_ver,data,string,idf-1

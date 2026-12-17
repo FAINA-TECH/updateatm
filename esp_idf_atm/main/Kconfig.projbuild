@@ -1,0 +1,75 @@
+menu "ATM Firmware"
+
+    menu "Fallback device defaults (used only if the devcfg NVS partition is empty)"
+        config ATM_DEFAULT_DEVICE_ID
+            string "Device ID"
+            default "FQX_SM_000000"
+        config ATM_DEFAULT_SLAVES
+            string "Modbus slave addresses (comma separated)"
+            default "1"
+        config ATM_DEFAULT_BROKER_HOST
+            string "MQTT broker host"
+            default "152.42.139.67"
+        config ATM_DEFAULT_BROKER_PORT
+            int "MQTT broker port"
+            default 18100
+        config ATM_DEFAULT_APN
+            string "GSM APN"
+            default "safaricomiot"
+        config ATM_DEFAULT_UPDATE_URL
+            string "OTA base URL"
+            default "https://raw.githubusercontent.com/FAINA-TECH/updateatm/main"
+    endmenu
+
+    config ATM_OTA_VERSION_FILE
+        string "OTA version file name (under the update URL)"
+        default "idf_version.txt"
+        help
+            Deliberately not version.txt: the MicroPython fleet reads that name
+            from the same repo.
+
+    config ATM_OTA_FIRMWARE_FILE
+        string "OTA firmware binary name (under the update URL)"
+        default "atm_idf.bin"
+
+    choice ATM_RS485_PARITY
+        prompt "RS485 / Modbus parity"
+        default ATM_RS485_PARITY_ODD
+        help
+            The MicroPython code used UART(parity=1), which is ODD.
+            Confirm against the meter's documentation.
+        config ATM_RS485_PARITY_ODD
+            bool "Odd"
+        config ATM_RS485_PARITY_EVEN
+            bool "Even"
+        config ATM_RS485_PARITY_NONE
+            bool "None"
+    endchoice
+
+    config ATM_RS485_TX_PIN
+        int "RS485 TX GPIO"
+        default 19
+    config ATM_RS485_RX_PIN
+        int "RS485 RX GPIO"
+        default 18
+    config ATM_LED_PIN
+        int "Status LED GPIO"
+        default 13
+
+    config ATM_MODEM_PWR_PIN
+        int "Modem power-enable GPIO"
+        default 23
+    config ATM_MODEM_PWRKEY_PIN
+        int "Modem PWRKEY GPIO"
+        default 4
+    config ATM_MODEM_RST_PIN
+        int "Modem RST GPIO"
+        default 5
+    config ATM_MODEM_TX_PIN
+        int "Modem UART TX GPIO (ESP32 -> SIM800L)"
+        default 27
+    config ATM_MODEM_RX_PIN
+        int "Modem UART RX GPIO (SIM800L -> ESP32)"
+        default 26
+
+endmenu

@@ -1,0 +1,6 @@
+dependencies:
+  espressif/mqtt: "^1.0.0"
+  espressif/esp_modem: "^2.0.0"
+  espressif/cjson: "^1.7.0"
+  idf:
+    version: ">=5.3"
